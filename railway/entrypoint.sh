@@ -7,7 +7,8 @@
 #   4. empty database: ADMIN_EMAIL / ADMIN_PASSWORD must be usable before anything is created
 #   5. `evershop start` (runs the migrations itself), then the first admin is created from the
 #      variables while the admin table is still empty (never touches an existing admin)
-#   6. if EverShop stops, a notice page says so and it is started again 30 s later
+#   6. if EverShop stops (it does when Postgres restarts), a notice page says so and it is
+#      started again once the database answers
 # The notice page answers 200 on every path, so the deploy stays green and shows the reason.
 set -u
 R=/usr/local/share/railway
@@ -163,17 +164,23 @@ seed_admin() { # once the store answers, its migrations are done and admin_user 
   done
 }
 while :; do
+  started=$(date +%s)
   start_app
   [ "$need_admin" = 1 ] && seed_admin
   wait "$app_pid"; rc=$?
   app_pid=""
   pkill -TERM -f '@evershop/evershop/dist/lib/(event|cronjob)/' 2>/dev/null
+  # EverShop exits when Postgres restarts under it ("Connection terminated unexpectedly").
+  # After a long run, start again as soon as the database answers; if it keeps stopping
+  # soon after starting, wait 30 s between attempts.
+  delay=30; [ $(( $(date +%s) - started )) -ge 120 ] && delay=5
   why="It exited with code $rc."
   [ "$rc" = 137 ] && why="It was killed (code 137), most likely for running out of memory. Give the service more memory in Settings, Resources."
   show_notice "EverShop stopped" "$why The reason is in this service's Deploy Logs, just above the line \"[railway] EverShop stopped\".
 
-It is started again in 30 seconds."
-  log "EverShop stopped (code $rc); starting it again in 30 s"
-  sleep 30 & wait $!
+It is started again as soon as its database answers."
+  log "EverShop stopped (code $rc); starting it again in ${delay} s, once the database answers"
+  sleep "$delay" & wait $!
+  until node "$R/check.mjs" >/dev/null 2>&1; do sleep 5 & wait $!; done
   stop_notice
 done
