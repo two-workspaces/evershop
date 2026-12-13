@@ -1,0 +1,7 @@
+{
+  "name": "EverShop",
+  "short_name": "EverShop Server",
+  "description": "Open-source e-commerce store: catalog, checkout, admin panel, Postgres",
+  "category": "Other",
+  "image": "https://raw.githubusercontent.com/two-workspaces/evershop/main/icon.svg"
+}

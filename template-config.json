@@ -1,0 +1,215 @@
+{
+  "buckets": {},
+  "services": {
+    "e7353d46-b395-41d2-b1d9-186c1989d7a4": {
+      "icon": "https://raw.githubusercontent.com/two-workspaces/evershop/main/icon.svg",
+      "name": "EverShop",
+      "build": {
+        "dockerfilePath": "Dockerfile"
+      },
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": "/",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10,
+        "requiredMountPath": "/data"
+      },
+      "source": {
+        "repo": "https://github.com/two-workspaces/evershop",
+        "rootDirectory": null
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>:3000": {
+            "port": 3000
+          }
+        },
+        "tcpProxies": {}
+      },
+      "volumeMounts": {
+        "1a9631e7-c5d4-4b9e-b4c4-bb9a85806766": {
+          "mountPath": "/data"
+        }
+      },
+      "variables": {
+        "PORT": {
+          "defaultValue": "3000",
+          "description": "Port EverShop listens on; leave it at 3000.",
+          "isOptional": false
+        },
+        "EVERSHOP_HOME_URL": {
+          "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "Full address of the store, used in links, the sitemap and image URLs. On a custom domain, set it to https://your-domain and redeploy.",
+          "isOptional": false
+        },
+        "ADMIN_EMAIL": {
+          "defaultValue": "admin@example.com",
+          "description": "Email you sign in to /admin with. The admin account is created from it on the first boot only, while the database has no admin.",
+          "isOptional": false
+        },
+        "ADMIN_PASSWORD": {
+          "defaultValue": "${{secret(24, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Password of the admin account (12+ characters), generated at deploy and used on the first boot only.",
+          "isOptional": false
+        },
+        "ADMIN_FULLNAME": {
+          "defaultValue": "Store Admin",
+          "description": "Name shown on the admin account, first boot only.",
+          "isOptional": true
+        },
+        "COOKIE_SECRET": {
+          "defaultValue": "${{secret(64, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Signs session cookies; generated at deploy. Changing it signs everyone out.",
+          "isOptional": false
+        },
+        "JWT_ADMIN_SECRET": {
+          "defaultValue": "${{secret(64, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Signs admin API tokens; generated at deploy.",
+          "isOptional": false
+        },
+        "JWT_ADMIN_REFRESH_SECRET": {
+          "defaultValue": "${{secret(64, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Signs admin refresh tokens; generated at deploy.",
+          "isOptional": false
+        },
+        "JWT_CUSTOMER_SECRET": {
+          "defaultValue": "${{secret(64, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Signs customer tokens; generated at deploy.",
+          "isOptional": false
+        },
+        "JWT_CUSTOMER_REFRESH_SECRET": {
+          "defaultValue": "${{secret(64, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Signs customer refresh tokens; generated at deploy.",
+          "isOptional": false
+        },
+        "ORDER_TRACKING_TOKEN_SECRET": {
+          "defaultValue": "${{secret(64, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Signs the order-tracking links guests get; generated at deploy. Changing it breaks links already sent.",
+          "isOptional": false
+        },
+        "CART_RECOVERY_TOKEN_SECRET": {
+          "defaultValue": "${{secret(64, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Signs abandoned-cart recovery links; generated at deploy.",
+          "isOptional": false
+        },
+        "DB_HOST": {
+          "defaultValue": "${{Postgres.PGHOST}}",
+          "description": "Postgres host on the private network; wired to the bundled Postgres, leave as is.",
+          "isOptional": false
+        },
+        "DB_PORT": {
+          "defaultValue": "${{Postgres.PGPORT}}",
+          "description": "Postgres port; leave as is.",
+          "isOptional": false
+        },
+        "DB_NAME": {
+          "defaultValue": "${{Postgres.PGDATABASE}}",
+          "description": "Database name; wired to the bundled Postgres, leave as is.",
+          "isOptional": false
+        },
+        "DB_USER": {
+          "defaultValue": "${{Postgres.PGUSER}}",
+          "description": "Database user; wired to the bundled Postgres, leave as is.",
+          "isOptional": false
+        },
+        "DB_PASSWORD": {
+          "defaultValue": "${{Postgres.PGPASSWORD}}",
+          "description": "Database password; wired to the bundled Postgres, leave as is.",
+          "isOptional": false
+        },
+        "DB_SSLMODE": {
+          "defaultValue": "disable",
+          "description": "Postgres is reached over Railway's private network, so without TLS; leave as is.",
+          "isOptional": false
+        },
+        "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": {
+          "defaultValue": "600",
+          "description": "The first boot creates the database tables before the store answers.",
+          "isOptional": false
+        }
+      }
+    },
+    "4e846615-4c8e-4c4f-97dd-09cfb1ec6c47": {
+      "icon": "https://devicons.railway.com/i/postgresql.svg",
+      "name": "Postgres",
+      "build": {},
+      "deploy": {
+        "requiredMountPath": "/var/lib/postgresql/data"
+      },
+      "source": {
+        "image": "ghcr.io/railwayapp-templates/postgres-ssl:17"
+      },
+      "networking": {
+        "serviceDomains": {},
+        "tcpProxies": {}
+      },
+      "volumeMounts": {
+        "9cfe26d8-be6a-46e9-b46e-f6187c8349b0": {
+          "mountPath": "/var/lib/postgresql/data"
+        }
+      },
+      "variables": {
+        "PGDATA": {
+          "defaultValue": "/var/lib/postgresql/data/pgdata",
+          "description": "Location where the database will be initialized",
+          "isOptional": false
+        },
+        "PGHOST": {
+          "defaultValue": "${{RAILWAY_PRIVATE_DOMAIN}}",
+          "description": "Railway Private Domain Name.",
+          "isOptional": false
+        },
+        "PGPORT": {
+          "defaultValue": "5432",
+          "description": "Port to connect to Postgres.",
+          "isOptional": false
+        },
+        "PGUSER": {
+          "defaultValue": "${{ POSTGRES_USER }}",
+          "description": "Required variable for Data panel",
+          "isOptional": false
+        },
+        "PGDATABASE": {
+          "defaultValue": "${{POSTGRES_DB}}",
+          "description": "Required variable for the data panel.",
+          "isOptional": false
+        },
+        "PGPASSWORD": {
+          "defaultValue": "${{POSTGRES_PASSWORD}}",
+          "description": "Required variable for Data panel",
+          "isOptional": false
+        },
+        "POSTGRES_DB": {
+          "defaultValue": "evershop",
+          "description": "Default database created when image is started.",
+          "isOptional": false
+        },
+        "DATABASE_URL": {
+          "defaultValue": "postgresql://${{PGUSER}}:${{POSTGRES_PASSWORD}}@${{RAILWAY_PRIVATE_DOMAIN}}:5432/${{PGDATABASE}}",
+          "description": "URL to connect to Postgres database.",
+          "isOptional": false
+        },
+        "POSTGRES_USER": {
+          "defaultValue": "postgres",
+          "description": "User to connect to Postgres DB",
+          "isOptional": false
+        },
+        "SSL_CERT_DAYS": {
+          "defaultValue": "820",
+          "description": "SSL certificate expiry in days.",
+          "isOptional": true
+        },
+        "POSTGRES_PASSWORD": {
+          "defaultValue": "${{ secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\") }}",
+          "description": "Password to connect to DB",
+          "isOptional": false
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "defaultValue": "60",
+          "description": "Allow Postgres to cleanly shut down",
+          "isOptional": false
+        }
+      }
+    }
+  }
+}
