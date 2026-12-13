@@ -8,7 +8,8 @@ COPY railway/ /usr/local/share/railway/
 RUN chmod 0755 /usr/local/share/railway/entrypoint.sh \
  && node --check /usr/local/share/railway/check.mjs \
  && node --check /usr/local/share/railway/seed-admin.mjs \
- && node --check /usr/local/share/railway/notice.mjs
+ && node --check /usr/local/share/railway/notice.mjs \
+ && node --check /usr/local/share/railway/admin-password.mjs
 
 # Railway terminates TLS at its edge and adds one more hop to X-Forwarded-For
 # ("client, edge"), so the client is the second address from the right. EverShop's

@@ -34,7 +34,7 @@
 
 **Sign in.** Wait for the first deploy (the first boot creates the database tables, well under a minute), open the EverShop service's domain followed by `/admin` and sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD` from its **Variables** tab. These two are read only while the database has no admin: editing them later has no effect.
 
-**Change the admin password.** From your machine, with the Railway CLI linked to this project: `railway ssh --service EverShop` and then `cd /app && npx evershop user:changePassword --email you@example.com --password 'new-password'`.
+**Change the admin password.** EverShop's admin panel has no password change, and its own `user:changePassword` command fails in this release, so the template ships one. From your machine, with the Railway CLI linked to this project: `railway ssh --service EverShop`, then `node /usr/local/share/railway/admin-password.mjs you@example.com 'new-password'` (12 or more characters).
 
 **Set up the store.** In the admin panel open **Settings**: store name, address, currency and time zone under **Store**, then **Payment** (Stripe keys, PayPal client ID, or cash on delivery), **Shipping** zones and **Tax** classes. Products are added under **Catalog**; images you upload are stored on the volume.
 
