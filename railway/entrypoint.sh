@@ -12,7 +12,7 @@
 set -u
 R=/usr/local/share/railway
 NOTICE=/tmp/railway-notice.txt
-MIN_MB="${EVERSHOP_MIN_MEMORY_MB:-360}"
+MIN_MB="${EVERSHOP_MIN_MEMORY_MB:-400}"
 DB_WAIT_SEC="${DB_WAIT_SEC:-120}"
 export PORT="${PORT:-3000}"
 export NODE_ENV=production

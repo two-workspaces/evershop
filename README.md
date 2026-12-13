@@ -46,7 +46,7 @@
 
 **Config files.** EverShop's config folder is on the volume (`/data/config`, linked as `/app/config`). `default.json` there takes EverShop's own settings; `custom-environment-variables.json` is rewritten on every boot so the session secret comes from `COOKIE_SECRET`.
 
-**Memory.** EverShop runs three Node.js processes. Measured on Railway, the store uses about 0.3 GB at rest and stays under 0.5 GB under load, and Postgres about 0.1 GB, so both fit the 0.5 GB per-service limit of Railway's Free plan. Below 360 MB the store shows what to change instead of being killed.
+**Memory.** EverShop runs three Node.js processes (the store, its event worker and its scheduler). Measured on Railway with each service capped at 0.5 GB and one vCPU: the store sits at about 0.25 GB at rest and peaked at 0.36 GB while serving 1,100 storefront, image and admin requests at 48 at a time, all answered; Postgres stays around 0.1 GB. Both fit the 0.5 GB per-service limit of Railway's Free plan. Below 400 MB the store shows what to change instead of being killed.
 
 **Upgrades.** The template pins an EverShop release. Each new release is tested and pushed to the template's repository, and Railway offers it to your deploys as an update; EverShop runs any new migrations on its next boot.
 
